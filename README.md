@@ -1,5 +1,5 @@
-# Rajia-Sultana-Akandh
-# Hi, I'm [ Rajia Sultana Akandh] ” Geographer & Spatial Data Scientist
+
+# Hi, I'm Rajia Sultana Akandh ” Geographer & Spatial Data Scientist
 
 > *Turning coordinates into insight, pixels into maps, and data into decisions.*
 
@@ -53,16 +53,9 @@ Always looking to connect with folks working at the
 
 ---
 
-## GitHub Stats
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=default&hide_border=true" height="150"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=default&hide_border=true" height="150"/>
-</p>
 
-> Replace `jisaaaya` with your actual GitHub username
 
----
 
 ## Connect with Me
 
@@ -71,9 +64,8 @@ Always looking to connect with folks working at the
 [![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](mailto:your@email.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-222222?style=flat&logo=githubpages&logoColor=white)](#)
 
-> Replace `s2312556141@ru.ac.bd
-> https://www.linkedin.com/in/rajia-sultana-akandh-jisa-74a260291?` links and email with your real details
-
+>  `s2312556141@ru.ac.bd
+> https://www.linkedin.com/in/rajia-sultana-akandh-jisa-74a260291?` 
 ---
 
 *"Geography is the study of Earth as the home of people."* â€” Yi-Fu Tuan
