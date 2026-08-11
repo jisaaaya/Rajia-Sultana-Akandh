@@ -1,71 +1,50 @@
+# Jisa's Portfolio (Flask)
 
-# Hi, I'm Rajia Sultana Akandh ” Geographer & Spatial Data Scientist
+A one-page portfolio site, built with Python/Flask.
 
-> *Turning coordinates into insight, pixels into maps, and data into decisions.*
+## Run it
 
-Geography is about more than just maps,it’s about the people and power dynamics behind them. As a Geography and Environmental Studies student, I’m focused on the intersection of climate justice, human rights, and intersectional sustainability.
-I’m passionate about bridging the gap between data and advocacy. Whether it’s using GIS to visualize vulnerability or applying an ecofeminist lens to development, my goal is simple: centering equity in the climate conversation.
- I believe that true sustainable development isn't just about "going green" , it’s about dismantling the structures that keep communities from thriving. I’m a firm advocate for human rights, land justice, and centering the voices that are too often left out of the conversation.
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
-Core Interests: Climate Justice | Spatial Analysis (GIS) | Spatial Data Science | Environmental Policy and Ethics | Sustainable Planning | Ecofeminism | Human Rights.
+Then open **http://127.0.0.1:5000** in your browser.
 
-Always looking to connect with folks working at the
+## Edit the content
 
----
+Everything you'd want to update — name, bio, education, research
+interests, skills, contact links — lives in one place: the `PROFILE`
+dictionary at the top of `app.py`. No HTML editing required for text
+changes.
 
-## What I Do
+Before you publish, fill in real values for:
+- `PROFILE["contact"]["email"]`
+- `PROFILE["contact"]["linkedin"]`
 
-- **Remote Sensing & Satellite Imagery** ” Land cover classification, change detection, NDVI analysis using Sentinel, Landsat & more
-- **GIS Analysis** ” Spatial modeling, geostatistics, and cartography with ArcGIS & QGIS
-- **Spatial Programming** ” Python (GeoPandas, Rasterio, Shapely, Folium) & R (sf, terra, tmap)
-- **Web Mapping** ” Interactive maps built with Leaflet.js and Mapbox GL JS
+## Files
 
----
+```
+app.py                  Flask app + all your content
+templates/index.html    Page structure
+static/css/style.css    Design system (colors, type, layout)
+static/img/profile.jpg  Your photo (background blurred)
+```
 
-## Tech Stack
+## Design
 
-**GIS & Remote Sensing**
+A "field journal" theme built around your subject — Geography &
+Environmental Studies: topographic contour lines as the visual
+signature, section labels styled like survey benchmarks (BM·01,
+BM·02…), and a coordinate stamp for Rajshahi University. Palette is
+sage paper + forest ink with amber (elevation/contour) and sky-blue
+(water) accents; type pairs Fraunces (display) with Work Sans (body)
+and IBM Plex Mono (data/labels).
 
-![ArcGIS](https://img.shields.io/badge/ArcGIS-2C7AC3?style=flat&logo=esri&logoColor=white)
-![QGIS](https://img.shields.io/badge/QGIS-589632?style=flat&logo=qgis&logoColor=white)
-![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-4285F4?style=flat&logo=google&logoColor=white)
+## Deploying it for free
 
-**Programming**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-
-**Web Mapping**
-
-![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat&logo=leaflet&logoColor=white)
-![Mapbox](https://img.shields.io/badge/Mapbox-000000?style=flat&logo=mapbox&logoColor=white)
-
-
-
----
-
-## Research Interests
-
-- Environmental change & land use dynamics
-- Climate vulnerability & adaptation mapping
-- Ecofeminism and Sustainable development 
-- Urban geography & demographic spatial analysis
-- Open geospatial data and reproducible science
-
----
-
-
-
-
-
-## Connect with Me
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](#)
-[![ResearchGate](https://img.shields.io/badge/ResearchGate-00CCBB?style=flat&logo=researchgate&logoColor=white)](#)
-[![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](mailto:your@email.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-222222?style=flat&logo=githubpages&logoColor=white)](#)
-
->  `s2312556141@ru.ac.bd
-> https://www.linkedin.com/in/rajia-sultana-akandh-jisa-74a260291?` 
----
-
-*"Geography is the study of Earth as the home of people."* â€” Yi-Fu Tuan
+Once you're happy with it locally, easy free hosting options for a
+small Flask app:
+- **PythonAnywhere** — free tier, Flask-friendly, no credit card.
+- **Render** — free web service tier, deploys from a GitHub repo.
+- **Vercel/Railway** — also workable with a small amount of config.

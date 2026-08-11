@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ p.name }} — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <svg class="contours" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-50,650 C150,600 250,700 450,640 C650,580 750,660 950,610 C1100,575 1200,600 1260,590" />
+    <path d="M-50,560 C180,510 260,600 460,545 C660,490 760,565 970,520 C1110,490 1200,510 1260,500" />
+    <path d="M-50,470 C200,420 270,500 470,450 C670,400 770,470 980,430 C1120,405 1200,420 1260,415" />
+    <path d="M-50,380 C220,335 290,405 480,360 C680,315 780,380 1000,345 C1130,325 1200,335 1260,330" />
+    <path d="M-50,290 C240,250 310,310 500,270 C700,232 800,290 1010,258 C1140,240 1200,248 1260,245" />
+  </svg>
+
+  <nav class="topnav">
+    <span class="mono brand">R.S.A. JISA</span>
+    <div class="navlinks mono">
+      <a href="#about">About</a>
+      <a href="#work">Focus</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="mono stamp">{{ p.coordinates }} — {{ p.location }}</p>
+      <h1>{{ p.name }}</h1>
+      <p class="hero-role">{{ p.role }} · {{ p.university }}</p>
+      <p class="hero-tagline">{{ p.tagline }}</p>
+      <div class="hero-cta">
+        <a href="#about" class="btn">Read the field notes</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-ring"></div>
+      <img src="{{ url_for('static', filename='img/profile.jpg') }}" alt="Portrait of {{ p.name }}">
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section">
+    <p class="eyebrow mono">BM · 01 &nbsp;ABOUT</p>
+    <div class="section-grid">
+      <h2>Reading landscapes as evidence.</h2>
+      <div class="section-body">
+        <p>{{ p.about }}</p>
+        <div class="objective-card">
+          <p class="mono label">OBJECTIVE</p>
+          <p>{{ p.objective }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education" class="section">
+    <p class="eyebrow mono">BM · 02 &nbsp;EDUCATION</p>
+    <div class="section-grid">
+      <h2>Grounding.</h2>
+      <div class="section-body">
+        {% for e in p.education %}
+        <div class="edu-row">
+          <div>
+            <p class="edu-degree">{{ e.degree }}</p>
+            <p class="edu-place">{{ e.place }}</p>
+          </div>
+          <p class="mono edu-period">{{ e.period }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <!-- ===== RESEARCH INTERESTS ===== -->
+  <section id="work" class="section">
+    <p class="eyebrow mono">BM · 03 &nbsp;RESEARCH FOCUS</p>
+    <div class="section-grid">
+      <h2>What I keep circling back to.</h2>
+      <div class="section-body">
+        <div class="interest-grid">
+          {% for title, desc in p.research_interests %}
+          <div class="interest-card">
+            <p class="interest-title">{{ title }}</p>
+            <p class="interest-desc">{{ desc }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="section">
+    <p class="eyebrow mono">BM · 04 &nbsp;EXPERIENCE</p>
+    <div class="section-grid">
+      <h2>Fieldwork so far.</h2>
+      <div class="section-body">
+        {% for x in p.experience %}
+        <div class="exp-row">
+          <p class="mono edu-period">{{ x.period }}</p>
+          <div>
+            <p class="exp-title">{{ x.title }}</p>
+            <p class="exp-org">{{ x.org }}</p>
+            <p class="exp-desc">{{ x.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="section">
+    <p class="eyebrow mono">BM · 05 &nbsp;SKILLS &amp; TOOLS</p>
+    <div class="section-grid">
+      <h2>Instruments in the kit.</h2>
+      <div class="section-body">
+
+        <p class="mono label">TECHNICAL</p>
+        <div class="skill-bars">
+          {% for name, level in p.technical_skills %}
+          <div class="skill-row">
+            <span class="skill-name">{{ name }}</span>
+            <span class="skill-level {{ 'level-proficient' if level == 'proficient' else 'level-basic' }}">{{ level }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <p class="mono label spaced">LANGUAGES</p>
+        <div class="chip-row">
+          {% for name, level in p.languages %}
+          <span class="chip">{{ name }} <em>· {{ level }}</em></span>
+          {% endfor %}
+        </div>
+
+        <p class="mono label spaced">SOFT SKILLS</p>
+        <div class="chip-row">
+          {% for s in p.soft_skills %}
+          <span class="chip chip-outline">{{ s }}</span>
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <!-- ===== HOBBIES ===== -->
+  <section id="hobbies" class="section">
+    <p class="eyebrow mono">BM · 06 &nbsp;OFF THE FIELD</p>
+    <div class="section-grid">
+      <h2>Between surveys.</h2>
+      <div class="section-body">
+        <div class="chip-row">
+          {% for h in p.hobbies %}
+          <span class="chip chip-accent">{{ h }}</span>
+          {% endfor %}
+        </div>
+        <p class="hobby-note">Photography and cycling double as fieldwork habits — both are about noticing a landscape closely enough to remember it.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== CONTACT / FOOTER ===== -->
+<footer id="contact" class="footer">
+  <svg class="contours contours-footer" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-50,320 C180,280 260,340 460,300 C660,260 760,320 970,290 C1110,270 1200,280 1260,275" />
+    <path d="M-50,240 C200,200 280,260 480,220 C680,180 780,240 1000,205 C1130,185 1200,195 1260,190" />
+    <path d="M-50,160 C220,120 300,180 500,140 C700,100 800,160 1010,128 C1140,110 1200,118 1260,115" />
+  </svg>
+  <div class="footer-inner">
+    <p class="mono stamp">{{ p.coordinates }}</p>
+    <h2>Let's talk research.</h2>
+    <p class="footer-text">Open to research collaboration, volunteer opportunities, and conversations about graduate study abroad.</p>
+    <div class="contact-links mono">
+      <a href="mailto:{{ p.contact.email }}">{{ p.contact.email }}</a>
+      <a href="{{ p.contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <span>{{ p.contact.location }}</span>
+    </div>
+    <p class="footer-credit mono">© {{ p.name }} · built with Flask</p>
+  </div>
+</footer>
+
+</body>
+</html>
